@@ -21,7 +21,7 @@ export default function Login() {
       if (error) throw error
       
       if (isSignup) {
-        alert('✅ Check your email for confirmation!')
+        alert('✅ sign up successful!')
       } else {
         dispatch(setSession(data.session))
         alert('✅ Login successful!')
@@ -159,7 +159,7 @@ export default function Login() {
         {/* Features Preview */}
         <div style={{ textAlign: 'center', marginTop: '20px' }}>
           <p style={{ color: '#666', fontSize: '14px', marginBottom: '10px' }}>
-            Secure banking app with Supabase
+            Secure banking app with digital wallet
           </p>
         </div>
       </div>

@@ -15,7 +15,7 @@ function App() {
       setInitialLoading(false)
     })
 
-    // Real-time auth changes track karo
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setIsLoggedIn(!!session)
       setInitialLoading(false)
@@ -24,7 +24,7 @@ function App() {
     return () => subscription.unsubscribe()
   }, [])
 
-  // Loading screen jab tak check ho raha hai
+
   if (initialLoading) {
     return (
       <div style={{

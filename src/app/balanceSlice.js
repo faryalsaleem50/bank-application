@@ -1,12 +1,19 @@
+
 import { createSlice } from '@reduxjs/toolkit'
 
 const balanceSlice = createSlice({
   name: 'balance',
   initialState: {
-    amount: 10000,  // Starting balance $10,000
-    loading: false
+    amount: 0,      
+    loading: false,
   },
   reducers: {
+    setBalance: (state, action) => {
+      state.amount = action.payload
+    },
+    setLoading: (state, action) => {
+      state.loading = action.payload
+    },
     deposit: (state, action) => {
       state.amount += action.payload
     },
@@ -15,11 +22,8 @@ const balanceSlice = createSlice({
         state.amount -= action.payload
       }
     },
-    setLoading: (state, action) => {
-      state.loading = action.payload
-    }
-  }
+  },
 })
 
-export const { deposit, withdraw, setLoading } = balanceSlice.actions
+export const { setBalance, setLoading, deposit, withdraw } = balanceSlice.actions
 export default balanceSlice.reducer

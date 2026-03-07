@@ -3,20 +3,25 @@ import { createSlice } from '@reduxjs/toolkit'
 const transactionSlice = createSlice({
   name: 'transactions',
   initialState: {
-    items: [
-      { id: 1, type: 'deposit', amount: 10000, date: '2026-03-07', description: 'Welcome Bonus' },
-    ],
-    loading: false
+    items: [],      
+    loading: false,
   },
   reducers: {
+    setTransactions: (state, action) => {
+      state.items = action.payload
+    },
     addTransaction: (state, action) => {
-      state.items.unshift(action.payload)  // New transaction top pe
+      state.items = [action.payload, ...state.items]
     },
     setLoading: (state, action) => {
       state.loading = action.payload
-    }
-  }
+    },
+    clearTransactions: (state) => {
+      state.items = []
+    },
+  },
 })
 
-export const { addTransaction, setLoading } = transactionSlice.actions
+export const { setTransactions, addTransaction, setLoading, clearTransactions } =
+  transactionSlice.actions
 export default transactionSlice.reducer
